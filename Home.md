@@ -4,9 +4,12 @@
 
 OK, so the main plugin itself is pretty "self-explanatory".. right?
 
-Well, maybe. The idea is that if someone attaches something to a ticket that could be inlined into an HTML page, why not just do that? Why make agents download a PDF if they can just read it live in their browser. Also, it means you don't even need a PDF reader installed on most machines (that have chrome/firefox, IE is still special). 
+You install it, you say who can use it, you say what they can preview inline. Using the admin interface for the plugin:
 
-You install it, you say who can use it, you say what they can preview inline. Using the admin interface for the plugin.
+![Configuring plugin](http://i.imgur.com/yJ5S5Ol.png)
+
+After that, whenever someone attaches something to a ticket that could be inlined into an HTML page, the plugin rewrites the html to include it. Why make agents download a PDF if they can just read it live in their browser. Also, it means you don't even need a PDF reader installed on most machines (that have chrome/firefox, IE is still special). 
+Works for old tickets and should work for all storage systems.
 
 That's it. It works now. 
 
