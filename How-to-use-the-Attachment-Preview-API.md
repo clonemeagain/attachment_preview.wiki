@@ -75,7 +75,15 @@ Full example:
 ```php
 // Create an element to inject (the simple/lazy way)
 $my_html = <<<HTML
-<div class="myclass"><span id="something">Words!</span><select id="SELECTOR"><option value="1">Select This</option></select></div><style>div.myclass { margin: 100px; background-color: blue; }</style><script>alert("I can't believe you'd just run this example.. :-)");</script><p>Yup, apparently anything will work in here, as long as you balance the tags.</p>
+<div class="myclass">
+    <span id="something">Words!</span>
+    <select id="SELECTOR"><option value="1">Select This</option></select>
+</div>
+<style>
+    div.myclass { margin: 100px; background-color: blue; }
+</style>
+<script>alert("I can't believe you'd just run this example.. :-)");</script>
+<p>Yup, apparently anything will work in here, as long as you balance the tags.</p>
 HTML;
 $dom = new DOMDocument();
 @$dom->loadHTML($my_html);
@@ -83,8 +91,13 @@ $structure = (object)[
   'element' => $dom->parentElement,
   'locator' => 'tag',
   'replace_found' => TRUE,
-  'expression' => 'body' // Yup, our code will now replace the entire <body> 
+  'expression' => 'body' // Yup, our code will now replace the entire <body> Hope that's what you wanted.
 ];
 $sendable = array($structure); // You might wish to send multiple structures. You can send many changes in one go
 Signal::send('attachments.wrapper', $this, $sendable);
 ```
+
+You can (and should) bundle multiple changes together, rather than sending multiple signals. 
+This is because your second signal will override the first! You can only send one per page-request per sending class. I use the class_name($object) of the sender to enforce this, and to ensure that each sender get's their slice. 
+
+My own plugins (custom,public and private!) use this exact mechanism, so it works.
