@@ -52,6 +52,7 @@ The object requires certain MINIMUM properties:
 * `$structure->locator = "id";` Uses a custom/hacky html ID search similar to jQuery, except you don't need the #. `//*[@id='{$structure->expression}']` yup. 
 * `$structure->locator = "tag";` Simply finds ALL tags that have that name, works fastest when there is only one matching tag, obviously, but can be pretty extensible
 * `expression`: "What is the expression we are sending to the Method for the Locator.. ie: if using xpath locator, you need to set the xpath expression here. If you are using 'tag' locator, then simply set the tag here.
+* `element`: Required if you are not using `setAttribute`, otherwise there will be nothing to add/replace.
 
 Example: 
 To make All links open in a new window you could use 
