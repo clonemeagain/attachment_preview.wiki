@@ -54,6 +54,14 @@ The object requires certain MINIMUM properties:
 * `expression`: "What is the expression we are sending to the Method for the Locator.. ie: if using xpath locator, you need to set the xpath expression here. If you are using 'tag' locator, then simply set the tag here.
 
 Example: 
+To make All links open in a new window you could use 
+```php
+$s = new stdClass();
+$s->locator = 'tag'; 
+$s->expression = 'a'; 
+$s->setAttribute(array('target'=>'_blank'));
+$sendable[] = $s; // pack before sending
+```
 
 There are also additional properties:
 * `replace_found`: boolean, are we finding and replacing a tag or appending (default). 
